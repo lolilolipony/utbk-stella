@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Semangat UTBK Stella 💪</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 400px;
+      padding: 20px;
+    }
+
+    .slide {
+      display: none;
+      font-size: 22px;
+      animation: fade 0.8s;
+    }
+
+    .active {
+      display: block;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: white;
+      color: #764ba2;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .start-btn {
+      background: #fff;
+      color: #764ba2;
+      margin-top: 20px;
+    }
+
+    iframe {
+      display: none;
+    }
+
+    @keyframes fade {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="slide active">Hai Stella 👋</div>
+  <div class="slide">Hari ini hari penting banget ya...</div>
+  <div class="slide">Aku tau kamu udah berjuang sejauh ini</div>
+  <div class="slide">Dan aku percaya banget sama kamu 💪</div>
+  <div class="slide">Kerjain UTBK dengan tenang ya 😊</div>
+  <div class="slide">Jangan lupa tarik napas kalau panik</div>
+  <div class="slide">Kamu lebih hebat dari yang kamu kira ✨</div>
+  <div class="slide">Aku bangga sama kamu, Stella ❤️</div>
+  <div class="slide">Good luck!! Kamu pasti bisa 🚀</div>
+
+  <button onclick="nextSlide()">Next / Skip</button><br>
+  <button class="start-btn" onclick="playMusic()">Play Music 🎵</button>
+</div>
+
+<!-- Lagu Tulus - Tujuh Belas -->
+<audio id="music" loop>
+  <source src="https://files.catbox.moe/7tq3n7.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const music = document.getElementById("music");
+
+  function nextSlide() {
+    slides[current].classList.remove('active');
+    current++;
+
+    if (current >= slides.length) {
+      current = 0;
+    }
+
+    slides[current].classList.add('active');
+
+    // Play music saat pertama klik
+    if (music.paused) {
+      music.play();
+    }
+  }
+</script>
